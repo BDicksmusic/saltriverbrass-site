@@ -1,3 +1,4 @@
+import HeroBanner from "@/components/ui/HeroBanner";
 import ConcertList from "@/components/concerts/ConcertList";
 
 export const metadata = {
@@ -7,9 +8,15 @@ export const metadata = {
 
 export default function ConcertsPage() {
   return (
-    <div className="py-12 px-4">
-      <ConcertList />
-    </div>
+    <>
+      <HeroBanner
+        title="SEASON CONCERTS"
+        imageDescription="Wide shot of Salt River Brass performing on the Ikeda Theater stage with dramatic pink and gold stage lighting, audience visible in foreground."
+        height="tall"
+      />
+      <div className="py-12 px-4 bg-background">
+        <ConcertList />
+      </div>
+    </>
   );
 }
-

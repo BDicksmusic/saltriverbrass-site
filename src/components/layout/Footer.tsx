@@ -1,20 +1,13 @@
 import Link from "next/link";
 
-const footerLinks = {
-  navigation: [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
-    { label: "Band Members", href: "/band/members" },
-    { label: "Concerts", href: "/concerts" },
-    { label: "Attending", href: "/concerts/attending" },
-    { label: "Contact", href: "/contact" },
-  ],
-  support: [
-    { label: "Donate", href: "/support/donate" },
-    { label: "Volunteer", href: "/support/volunteer" },
-    { label: "Subscribe", href: "/support/subscribe" },
-  ],
-};
+const footerLinks = [
+  { label: "HOME", href: "/" },
+  { label: "ABOUT", href: "/about" },
+  { label: "BAND MEMBERS", href: "/band/members" },
+  { label: "CONCERTS", href: "/concerts" },
+  { label: "ATTENDING", href: "/concerts/attending" },
+  { label: "CONTACT", href: "/contact" },
+];
 
 const socialLinks = [
   {
@@ -48,103 +41,105 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-primary text-white">
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand Column */}
-          <div className="md:col-span-1">
-            <h3 className="text-xl font-bold mb-4">SALT RIVER BRASS</h3>
-            <p className="text-white/70 text-sm mb-4">
-              Arizona&apos;s Premier Brass Band
-            </p>
-            <div className="flex gap-4">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/70 hover:text-accent transition-colors"
-                  aria-label={social.label}
-                >
-                  {social.icon}
-                </a>
+    <footer className="relative">
+      {/* Background Image Placeholder - Arizona Red Rocks */}
+      <div 
+        className="absolute inset-0 bg-gradient-to-b from-primary/95 to-primary/90"
+        style={{
+          backgroundImage: `linear-gradient(to bottom, rgba(45, 74, 62, 0.92), rgba(45, 74, 62, 0.95)), 
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23c97d4a'/%3E%3Cstop offset='100%25' style='stop-color:%23d4956a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23sky)' width='1200' height='400'/%3E%3Cpath fill='%238B4513' d='M0,300 Q150,200 300,280 T600,250 T900,290 T1200,260 L1200,400 L0,400 Z'/%3E%3Cpath fill='%23A0522D' d='M0,320 Q200,280 400,310 T800,290 T1200,320 L1200,400 L0,400 Z'/%3E%3C/svg%3E")`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center bottom',
+        }}
+      />
+      {/* TODO: Replace with actual Arizona red rocks panorama image */}
+
+      <div className="relative max-w-7xl mx-auto px-4 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+          {/* Navigation Links - Left */}
+          <div>
+            <ul className="space-y-3">
+              {footerLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-accent font-bold text-lg hover:text-yellow-300 transition-colors relative group inline-block"
+                  >
+                    {link.label}
+                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300" />
+                  </Link>
+                </li>
               ))}
+            </ul>
+          </div>
+
+          {/* Logo - Center */}
+          <div className="flex flex-col items-center">
+            <div className="mb-4">
+              {/* SRB Logo */}
+              <svg className="w-32 h-32 text-accent/80" viewBox="0 0 100 120" fill="currentColor">
+                <path d="M50,10 Q65,15 70,30 Q72,40 68,50 L55,45 Q58,38 55,30 Q52,23 45,22 Z" />
+                <text x="50" y="75" textAnchor="middle" fontSize="24" fontWeight="bold" fill="currentColor">S</text>
+                <text x="35" y="100" textAnchor="middle" fontSize="20" fontWeight="bold" fill="currentColor">R</text>
+                <text x="65" y="100" textAnchor="middle" fontSize="20" fontWeight="bold" fill="currentColor">B</text>
+                <line x1="20" y1="108" x2="80" y2="108" stroke="currentColor" strokeWidth="2" />
+              </svg>
             </div>
+            <p className="text-accent/80 text-sm tracking-widest">SALT RIVER BRASS</p>
           </div>
 
-          {/* Navigation Links */}
-          <div>
-            <h4 className="font-semibold mb-4">Navigation</h4>
-            <ul className="space-y-2">
-              {footerLinks.navigation.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-white/70 hover:text-accent text-sm transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Support Links */}
-          <div>
-            <h4 className="font-semibold mb-4">Support Us</h4>
-            <ul className="space-y-2">
-              {footerLinks.support.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-white/70 hover:text-accent text-sm transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h4 className="font-semibold mb-4">Contact</h4>
-            <address className="text-white/70 text-sm not-italic space-y-2">
-              <p>A nonprofit 501(c)(3) corporation</p>
-              <p>PO Box 25619</p>
-              <p>Tempe, Arizona 85285</p>
-              <p>
-                <a href="tel:4802704407" className="hover:text-accent">
-                  (480) 270-4407
-                </a>
-              </p>
-              <p>
-                <a
-                  href="mailto:saltriverbrass@gmail.com"
-                  className="hover:text-accent"
-                >
-                  saltriverbrass@gmail.com
-                </a>
-              </p>
-            </address>
+          {/* Contact Info - Right */}
+          <div className="text-right">
+            <p className="text-accent text-sm mb-2">A nonprofit 501(c)(3) corporation</p>
+            <p className="text-white/80 text-sm">PO Box 25619</p>
+            <p className="text-white/80 text-sm">Tempe, Arizona 85285</p>
+            <a href="tel:4802704407" className="text-accent hover:text-yellow-300 transition-colors block mt-2">
+              (480) 270-4407
+            </a>
+            <Link href="/contact" className="text-accent hover:text-yellow-300 transition-colors block mt-1">
+              Contact Us
+            </Link>
+            <p className="text-white/60 text-sm mt-4">All Rights Reserved</p>
+            <div className="mt-2 space-x-3">
+              <Link href="/terms" className="text-accent text-sm hover:text-yellow-300 transition-colors underline">
+                Terms Of Use
+              </Link>
+              <Link href="/privacy" className="text-accent text-sm hover:text-yellow-300 transition-colors underline">
+                Privacy Policy
+              </Link>
+            </div>
+            <a 
+              href="mailto:saltriverbrass@gmail.com" 
+              className="text-accent hover:text-yellow-300 transition-colors block mt-4 underline"
+            >
+              saltriverbrass@gmail.com
+            </a>
           </div>
         </div>
+      </div>
 
-        {/* Copyright */}
-        <div className="border-t border-white/20 mt-8 pt-8 text-center text-white/50 text-sm">
-          <p>© {new Date().getFullYear()} Salt River Brass. All Rights Reserved.</p>
-          <div className="mt-2 space-x-4">
-            <Link href="/terms" className="hover:text-accent">
-              Terms of Use
-            </Link>
-            <Link href="/privacy" className="hover:text-accent">
-              Privacy Policy
-            </Link>
+      {/* Bottom Bar */}
+      <div className="relative bg-primary/50 py-4">
+        <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+          <p className="text-white/60 text-sm">
+            2018 © Copyright | Salt River Brass
+          </p>
+          <div className="flex items-center gap-4 mt-4 md:mt-0">
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-accent rounded-full flex items-center justify-center text-primary hover:scale-110 transition-transform duration-200"
+                aria-label={social.label}
+              >
+                {social.icon}
+              </a>
+            ))}
           </div>
         </div>
       </div>
     </footer>
   );
 }
-
